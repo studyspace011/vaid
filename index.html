@@ -123,7 +123,107 @@ h2{font:700 28px/1.2 var(--serif);margin-bottom:4px}
 body.lock{overflow:hidden}
 #modal .box{max-height:92vh;overflow-y:auto}
 #view>.sub{padding:24px 0;text-align:center}
+
+/* petal burst (used by the save star) */
+.fx{position:fixed;z-index:47;pointer-events:none;width:11px;height:14px;border-radius:70% 0 70% 0;background:#f6b3c6;animation:burst 1.1s ease-out forwards}
+@keyframes burst{to{transform:translate3d(var(--bx),var(--by),0) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
+/* ===== VAID POLISH ===== */
+body{background:transparent}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;pointer-events:none}
+body::before{top:-22vmax;left:-18vmax;background:radial-gradient(circle,rgba(255,200,214,.55),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+body::after{bottom:-26vmax;right:-22vmax;background:radial-gradient(circle,rgba(253,227,154,.65),transparent 65%);animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(7vmax,5vmax,0) scale(1.15)}}
+header{transition:box-shadow .25s}
+header.scrolled{box-shadow:0 8px 22px -12px rgba(58,31,10,.4)}
+#hdrName{font-size:20px;letter-spacing:.2em;background:linear-gradient(90deg,#3a1f0a,#b86e00,#e8a920,#b86e00,#3a1f0a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.brand .logo{box-shadow:0 0 0 3px rgba(232,169,32,.28)}
+#splashName{font-size:42px;letter-spacing:.32em;margin-right:-.32em}
+#splashName span{display:inline-block;animation:letter .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d) + 250ms)}
+@keyframes letter{from{opacity:0;transform:translateY(26px) scale(.6) rotate(-8deg)}}
+#splash::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-100%);animation:sweep 2.2s ease .6s forwards}
+@keyframes sweep{to{transform:translateX(100%)}}
+h2::after{content:"";display:block;width:44px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold),#e58aa3)}
+.item,.fav,.sheet,.hero{box-shadow:0 1px 0 rgba(58,31,10,.04),0 12px 24px -18px rgba(58,31,10,.4)}
+.item{transition:transform .15s,box-shadow .2s,border-color .2s}
+.item:active{transform:scale(.97);border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,169,32,.22)}
+.item .go{transition:transform .2s}
+.item:active .go{transform:translateX(5px)}
+.sem b{background:linear-gradient(135deg,#e8a920,#d4688a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.new-tag{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 0 4px rgba(232,169,32,.25)}}
+.pill{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pill button{transition:background .25s,color .25s,transform .15s}
+.pill button:active{transform:scale(.92)}
+.item,.btn,.star,.pill button,.crumbs button,.ib{position:relative;overflow:hidden}
+.rip::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--rx) var(--ry),rgba(232,169,32,.4),transparent 55%);animation:ripple .55s ease-out forwards}
+@keyframes ripple{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.4)}}
+#view.in[data-dir="f"]{animation:slideF .3s ease}
+#view.in[data-dir="b"]{animation:slideB .3s ease}
+@keyframes slideF{from{opacity:0;transform:translateX(24px)}}
+@keyframes slideB{from{opacity:0;transform:translateX(-24px)}}
+#view.in :is(.list,.grid)>*,#view.in>:is(.hero,.sheet,.empty,.sec){animation:rise .45s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+#view.in :is(.list,.grid)>:nth-child(2){animation-delay:45ms}
+#view.in :is(.list,.grid)>:nth-child(3){animation-delay:90ms}
+#view.in :is(.list,.grid)>:nth-child(4){animation-delay:135ms}
+#view.in :is(.list,.grid)>:nth-child(5){animation-delay:180ms}
+#view.in :is(.list,.grid)>:nth-child(6){animation-delay:225ms}
+#view.in :is(.list,.grid)>:nth-child(7){animation-delay:270ms}
+#view.in :is(.list,.grid)>:nth-child(8){animation-delay:315ms}
+#view.in :is(.list,.grid)>:nth-child(9){animation-delay:360ms}
+#view.in :is(.list,.grid)>:nth-child(10){animation-delay:405ms}
+#view.in :is(.list,.grid)>:nth-child(11){animation-delay:450ms}
+#view.in :is(.list,.grid)>:nth-child(12){animation-delay:495ms}
+.hero{position:relative;overflow:hidden;margin-bottom:22px;padding:18px;border-radius:22px;border:1px solid #f0d9a8;background:linear-gradient(135deg,#fff 0%,#fff4f7 55%,#fdecc0 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 3.6s ease 1s infinite}
+.hero-t{font:700 24px/1.2 var(--serif)}
+.hero-s{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--line);font-size:12px;font-weight:600}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.foot{margin:34px 0 8px;text-align:center;color:var(--mute);font-size:12px}
+.foot b{font-family:var(--serif);letter-spacing:.16em;color:var(--amber)}
+.star.pop{animation:starpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starpop{40%{transform:scale(1.3) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,#hdrName,.hero::after,.wave,.new-tag,#splash::after,.rip::after,#splashName span{animation:none}#view.in :is(.list,.grid)>*,#view.in>:is(.hero,.sheet,.empty,.sec),#view.in[data-dir]{animation:none}}
+
+/* ===== TIME-OF-DAY BUDDY (pure SVG + CSS) ===== */
+.hero{display:flex;align-items:center;gap:6px}
+.hero-body{flex:1;min-width:0;position:relative;z-index:1}
+.hero.morning{background:linear-gradient(135deg,#fffdf5 0%,#fff0c2 60%,#ffe08a 100%)}
+.hero.afternoon{background:linear-gradient(135deg,#f9fcff 0%,#e3f1ff 60%,#fff0cc 100%)}
+.hero.evening{background:linear-gradient(135deg,#fff4ef 0%,#ffd9cf 55%,#d9c9f2 100%)}
+.hero.night{background:linear-gradient(135deg,#2b2750 0%,#3b3470 60%,#4a3f7e 100%);border-color:#55498f}
+.hero.night .hero-t{color:#fff}
+.hero.night .hero-s{color:#cfc8e6}
+.hero.night .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.scene{width:108px;height:108px;flex:none;overflow:visible;cursor:pointer;position:relative;z-index:1}
+.scene .bean{animation:bob2 3.2s ease-in-out infinite;transform-origin:58px 108px}
+.scene.night .bean{animation-duration:5s}
+@keyframes bob2{50%{transform:translateY(-3px) scale(1.02,.98)}}
+.scene.hop .bean{animation:hop .5s ease}
+@keyframes hop{40%{transform:translateY(-14px) scale(.95,1.08)}}
+.scene .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.scene .arm{transform-origin:84px 84px;animation:wavearm .9s ease-in-out infinite alternate}
+@keyframes wavearm{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+.scene .rays{transform-origin:96px 24px;animation:spin 14s linear infinite}
+.scene .cloud{animation:cloud 7s ease-in-out infinite alternate}
+@keyframes cloud{to{transform:translateX(16px)}}
+.scene .pencil{animation:write 1s ease-in-out infinite alternate}
+@keyframes write{from{transform:translate(-3px,1px)}to{transform:translate(6px,-1px)}}
+.scene .steam{animation:steam 2.4s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+.scene .tw{transform-box:fill-box;transform-origin:center;animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.55)}}
+.scene .z{opacity:0;animation:zz 3s ease-in infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .z{opacity:1}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233a1f0a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fde39a' font-family='Georgia' font-weight='700'%3EV%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <div id="splash">
@@ -140,13 +240,13 @@ body.lock{overflow:hidden}
   <button id="home" class="active">Home</button>
   <button id="favBtn">★ Saved</button>
   <button id="recentBtn">Recent</button>
-  <button id="reqBtn">Request</button>
+  <button id="reqBtn">Ask</button>
 </div>
 <div id="modal" role="dialog" aria-modal="true"><div class="box">
-  <h3>Request Notes</h3>
-  <p>Your message is ready. Edit it if needed, then send it by Email.</p>
+  <h3>Ask for notes 🙋</h3>
+  <p>msg is ready. tweak it if you want, then hit send and I'll look into it.</p>
   <textarea id="reqText"></textarea>
-  <div class="btns"><button class="btn" id="sendMail">Send by Email</button></div>
+  <div class="btns"><button class="btn" id="sendMail">Send it 📩</button></div>
   <div class="contact">
     <b>About &amp; Contact</b>
     <p>Vaid is a student resource portal for semester-wise Notes & Syllabus - bcz apparently surviving college without academic trauma wasn’t difficult enough 💀
@@ -155,13 +255,15 @@ For suggestions, corrections, or Study Materials, feel free to contact me. I’l
   </div>
   <p style="margin:12px 0 0;text-align:center"><button class="link" id="closeModal">Close</button></p>
 </div></div>
+
+
 <div id="toast"></div>
 
 <script>
 /* ===================== SITE SETTINGS ===================== */
 const CFG = {
   brand: "VAID",
-  tagline: "Notes & Syllabus",
+  tagline: "notes that actually show up",
   logo: "logo.jpg",
   email: "studyspace.ba@gmail.com"
 };
@@ -297,10 +399,10 @@ function fileState(paper, kind) {
   const key = `${paper.id}:${kind}`;
   const state = fileChecks.get(key);
   const name = kind === "notes" ? "Notes" : "Syllabus";
-  if (state === true) return `${name} available`;
-  if (state === false) return `${name} not uploaded yet`;
-  if (checkFailed.has(key)) return `${name} status unavailable`;
-  return `Checking ${name.toLowerCase()}…`;
+  if (state === true) return `${name} is up ✅`;
+  if (state === false) return `${name} not up yet 😭`;
+  if (checkFailed.has(key)) return `${name} status unknown 🤷`;
+  return `Hunting for ${name.toLowerCase()}…`;
 }
 function isNew(paper) {
   if (!paper.added) return false;
@@ -382,7 +484,7 @@ function requestText(paper, kind = "notes") {
 }
 
 /* ===================== SMALL UI PIECES ===================== */
-const empty = (message, id = "", kind = "notes") => `<div class="empty"><p>${esc(message)}</p><button class="btn" data-req="${esc(id)}" data-what="${esc(kind)}">Request notes</button></div>`;
+const empty = (message, id = "", kind = "notes") => `<div class="empty"><p>${esc(message)}</p><button class="btn" data-req="${esc(id)}" data-what="${esc(kind)}">Ask for notes</button></div>`;
 const item = (label, note, attr, cls = "") => `<button class="item ${cls}" ${attr}><span><b>${esc(label)}</b>${note ? `<small>${esc(note)}</small>` : ""}</span><span class="go">›</span></button>`;
 
 function errorView(error) {
@@ -390,15 +492,15 @@ function errorView(error) {
     ? " Open the site through a web server (GitHub Pages or a local server). Browsers block data files when a page is opened directly from the disk."
     : "";
   const reason = error && error.message ? error.message : "Please check your internet connection.";
-  return `<div class="empty"><p>${esc("Course data could not be loaded. " + reason + hint)}</p><button class="btn" data-retry="1">Try again</button></div>`;
+  return `<div class="empty"><p>${esc("Couldn't load the data 😵 " + reason + hint)}</p><button class="btn" data-retry="1">Retry</button></div>`;
 }
 
 function missHTML(title, paper, kind) {
   return `<b>${esc(title)}</b><div class="btns"><span class="btn off">View</span><span class="btn off">Download</span></div>
-    <p class="miss">Not uploaded yet. <button class="link" data-req="${esc(paper.id)}" data-what="${kind}">Request it</button></p>`;
+    <p class="miss">Not uploaded yet 😭 <button class="link" data-req="${esc(paper.id)}" data-what="${kind}">ask me for it</button></p>`;
 }
 function fileRow(title, paper, kind) {
-  return `<div class="row" data-kind="${kind}" data-title="${esc(title)}"><b>${esc(title)}</b><p class="miss">Checking availability…</p></div>`;
+  return `<div class="row" data-kind="${kind}" data-title="${esc(title)}"><b>${esc(title)}</b><p class="miss">Hunting for the file…</p></div>`;
 }
 function paintFileRow(paper, kind) {
   const row = document.querySelector(`.row[data-kind="${kind}"]`);
@@ -445,7 +547,7 @@ async function refreshDepartmentCounts(departments, papers, renderId) {
   });
 }
 function paperCollectionView(title, subtitle, papers, actionLabel = "Open") {
-  if (!papers.length) return `<h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p><div class="empty"><p>Nothing here yet.</p></div>`;
+  if (!papers.length) return `<h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p><div class="empty"><p>Nothing here yet 👀 go explore.</p></div>`;
   return `<h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p><div class="list">${papers.map(paper => {
     const meta = [STREAMS[paper.st], `Semester ${paper.sem}`, paper.dept !== "Common" ? paper.dept : ""].filter(Boolean).join(" · ");
     return `
@@ -479,7 +581,7 @@ async function render() {
   else if (depth === 2) ensure(path[1]).catch(() => {}); // quietly warm up the next screen
 
   if (needed.length) {
-    if (needed.some(key => !DATA[key])) view.innerHTML = `<p class="sub">Loading…</p>`;
+    if (needed.some(key => !DATA[key])) view.innerHTML = `<p class="sub">Loading the goods…</p>`;
     const results = await Promise.allSettled(needed.map(ensure));
     if (renderId !== rid) return;
     const failures = results.filter(result => result.status === "rejected");
@@ -500,22 +602,22 @@ async function render() {
 
   if (isFav) {
     const papers = favs.get().slice().reverse().map(id => BYID[id]).filter(Boolean);
-    view.innerHTML = paperCollectionView("Saved Papers", "Your saved papers", papers);
+    view.innerHTML = paperCollectionView("Saved Papers", "your stash ✨ saved on this phone only", papers);
     refreshPaperStatuses(papers, renderId);
   } else if (isRecent) {
     const papers = recents.get().map(id => BYID[id]).filter(Boolean);
-    view.innerHTML = paperCollectionView("Recently Viewed", "Your last 5 opened papers", papers);
+    view.innerHTML = paperCollectionView("Recently Viewed", "the last 5 papers you opened", papers);
     refreshPaperStatuses(papers, renderId);
   } else if (depth === 0) {
-    view.innerHTML = `<h2>Choose Semester</h2><p class="sub">Select a semester to explore subjects, notes and syllabus.</p><div class="grid">` +
+    view.innerHTML = `<h2>Which sem are we surviving?</h2><p class="sub">Tap a sem and grab your notes + syllabus. no stress, I got you.</p><div class="grid">` +
       [1, 2, 3, 4, 5, 6, 7, 8].map(semester => `<button class="item sem" data-push="${semester}"><b>${semester}</b><small>Semester</small></button>`).join("") + `</div>`;
   } else if (depth === 1) {
-    view.innerHTML = `<h2>Choose Stream</h2><p class="sub">Semester ${esc(path[0])}</p><div class="list">` +
+    view.innerHTML = `<h2>What's your stream?</h2><p class="sub">Semester ${esc(path[0])}</p><div class="list">` +
       Object.entries(STREAMS).map(([key, label]) => item(label, "", `data-push="${key}"`)).join("") + `</div>`;
   } else if (!STREAMS[path[1]] || (depth >= 3 && !GROUPS[path[2]])) {
     view.innerHTML = `<div class="empty"><p>This page does not exist.</p><button class="btn" data-home="1">Go to Home</button></div>`;
   } else if (depth === 2) {
-    view.innerHTML = `<h2>Choose Course</h2><p class="sub">${esc(STREAMS[path[1]])} · Semester ${esc(path[0])}</p><div class="list">` +
+    view.innerHTML = `<h2>What are we studying?</h2><p class="sub">${esc(STREAMS[path[1]])} · Semester ${esc(path[0])}</p><div class="list">` +
       Object.entries(GROUPS).map(([key, group]) => item(group.label, group.note, `data-group="${key}"`)).join("") + `</div>`;
   } else if (depth === 3) {
     const papers = sel();
@@ -524,13 +626,13 @@ async function render() {
       const count = papers.filter(paper => paper.dept === department).length;
       return `<button class="item" data-push="${esc(department)}"><span><b>${esc(department)}</b><small>${count} ${count === 1 ? "paper" : "papers"}</small><small class="dept-count" data-dept-count="${index}">Checking notes…</small></span><span class="go">›</span></button>`;
     }).join("");
-    view.innerHTML = `<h2>Choose Department</h2><p class="sub">${esc(GROUPS[path[2]].label)}</p>` +
+    view.innerHTML = `<h2>Pick your department</h2><p class="sub">${esc(GROUPS[path[2]].label)}</p>` +
       (departments.length ? `<div class="list">${departmentHTML}</div>` : empty("No departments are available for this course yet. 3rd sem ke baad MDC paper hat jata he. (wese hi jese wo tumhare life chali gyi thi)"));
     refreshDepartmentCounts(departments, papers, renderId);
   } else if (depth === 4) {
     const all = sel();
     const papers = path[2] === "OTHER" ? all : all.filter(paper => paper.dept === path[3]);
-    view.innerHTML = `<h2>${path[2] === "OTHER" ? "Other Subjects" : esc(path[3])}</h2><p class="sub">Choose a paper</p>` +
+    view.innerHTML = `<h2>${path[2] === "OTHER" ? "Other Subjects" : esc(path[3])}</h2><p class="sub">Which paper is haunting you?</p>` +
       (papers.length ? `<div class="list">${papers.map(paperCard).join("")}</div>` : empty("No papers have been added for this department yet."));
     refreshPaperStatuses(papers, renderId);
   } else if (depth === 5) {
@@ -548,7 +650,6 @@ async function render() {
   void view.offsetWidth;
   view.classList.add("in");
 }
-render();
 
 /* ===================== CLICK HANDLING ===================== */
 document.addEventListener("click", event => {
@@ -572,7 +673,7 @@ document.addEventListener("click", event => {
   }
   if (data.fav) {
     const on = toggleFav(data.fav);
-    toast(on ? "Added to Saved Papers" : "Removed from Saved Papers");
+    toast(on ? "Saved ⭐ future you says thanks" : "Removed. it's fine, we move on");
     if (data.refresh) return render();
     button.className = `star${on ? " on" : ""}`;
     button.textContent = on ? "★ Saved" : "☆ Save";
@@ -610,6 +711,124 @@ $("sendMail").onclick = () => {
   const body = encodeURIComponent($("reqText").value);
   location.href = `mailto:${CFG.email}?subject=${subject}&body=${body}`;
 };
+
+/* ===================== HELPERS ===================== */
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vibrate = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+function burst(x, y, n = 8) {
+  if (REDUCE) return;
+  for (let k = 0; k < n; k++) {
+    const p = document.createElement("i");
+    p.className = "fx";
+    p.style.left = x + "px"; p.style.top = y + "px";
+    p.style.setProperty("--bx", (Math.random() * 220 - 110) + "px");
+    p.style.setProperty("--by", (Math.random() * 220 - 140) + "px");
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+}
+const _render = render;
+render = async function () { const r = await _render.apply(this, arguments); decorate(); return r; };
+
+/* ===================== VAID POLISH: motion, streak, vibes ===================== */
+$("splashName").innerHTML = [...CFG.brand].map((c, i) => `<span style="--d:${i * 110}ms">${esc(c)}</span>`).join("");
+
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+let streak = 1;
+{ const s = readStore("vaid_streak", []), t = dayKey(), y = dayKey(new Date(Date.now() - 864e5));
+  streak = s[0] === t ? (s[1] || 1) : s[0] === y ? (s[1] || 0) + 1 : 1;
+  if (s[0] !== t) writeStore("vaid_streak", [t, streak]); }
+/* time-of-day buddy: pure SVG + CSS, no images, no emoji */
+function slotNow() {
+  const h = new Date().getHours();
+  return h < 5 || h >= 22 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+}
+function sceneSVG(slot) {
+  const S = "#3a1f0a", st = `stroke="${S}" stroke-width="3.4" stroke-linecap="round" fill="none"`;
+  const star = (x, y, d = 0) => `<g transform="translate(${x} ${y})"><path class="tw" style="animation-delay:${d}s" d="M0-6L1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z" fill="#ffd95a"/></g>`;
+  const rays = [...Array(8)].map((_, i) => { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+    return `<line x1="${(96 + 12 * c).toFixed(1)}" y1="${(24 + 12 * s).toFixed(1)}" x2="${(96 + 17 * c).toFixed(1)}" y2="${(24 + 17 * s).toFixed(1)}"/>`; }).join("");
+  const zz = (x, y, size, d) => `<text class="z" style="animation-delay:${d}s" x="${x}" y="${y}" font-size="${size}" font-family="Georgia,serif" font-weight="700" fill="#cfc8ff">z</text>`;
+  const back = {
+    morning:   `<g class="rays" stroke="#ffc933" stroke-width="3" stroke-linecap="round">${rays}</g><circle cx="96" cy="24" r="9" fill="#ffc933"/>`,
+    afternoon: `<g class="cloud"><ellipse cx="26" cy="27" rx="15" ry="7" fill="#fff"/><ellipse cx="36" cy="21" rx="10" ry="8" fill="#fff"/></g>`,
+    evening:   star(22, 24) + star(98, 34, .6) + star(82, 14, 1.2),
+    night:     `<path d="M94.6 13A12 12 0 1 0 106.7 27.6A9.5 9.5 0 0 1 94.6 13Z" fill="#ffe08a"/>` + star(20, 24) + star(58, 12, .8) + star(106, 62, 1.4)
+  }[slot];
+  const face = (slot === "night"
+    ? `<path d="M43 80q5 4 10 0M63 80q5 4 10 0" ${st.replace("3.4", "3")}/>`
+    : `<g class="eyes"><circle cx="48" cy="80" r="3.4" fill="${S}"/><circle cx="68" cy="80" r="3.4" fill="${S}"/></g>`) +
+    `<ellipse cx="41" cy="88" rx="4.5" ry="2.8" fill="#f6a8bb" opacity=".85"/><ellipse cx="75" cy="88" rx="4.5" ry="2.8" fill="#f6a8bb" opacity=".85"/><path d="M54 88q4 4 8 0" ${st.replace("3.4", "2.6")}/>`;
+  const armR = slot === "morning"
+    ? `<g class="arm"><path d="M84 84q12-3 15-19" ${st}/><circle cx="99" cy="63" r="3.6" fill="#fff6e6" stroke="${S}" stroke-width="2.4"/></g>`
+    : `<path d="M85 86q7 4 7 13" ${st}/>`;
+  const front = {
+    morning: "",
+    afternoon: `<rect x="62" y="98" width="42" height="14" rx="3" fill="#fff" stroke="${S}" stroke-width="2.5"/><path d="M68 103h30M68 108h20" stroke="#e8b9c7" stroke-width="2" stroke-linecap="round"/><g class="pencil"><path d="M80 98l13-13" stroke="#e8a920" stroke-width="4.6" stroke-linecap="round"/><path d="M78 100.5l2-2.6" stroke="${S}" stroke-width="3" stroke-linecap="round"/></g>`,
+    evening: `<path d="M24 100q15-6 22 0 7-6 22 0v12q-15-6-22 0-7-6-22 0z" fill="#fff" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 100v12" stroke="${S}" stroke-width="2"/><path d="M81 99h17v9a8.5 8.5 0 0 1-17 0z" fill="#fff" stroke="${S}" stroke-width="2.5"/><path d="M98 102h2.5a3.5 3.5 0 0 1 0 7H97" fill="none" stroke="${S}" stroke-width="2.5"/><g class="steam"><path d="M86 94q-3-4 0-8M93 94q-3-4 0-8" fill="none" stroke="#c9b3a6" stroke-width="2.5" stroke-linecap="round"/></g>`,
+    night: zz(78, 60, 11, 0) + zz(85, 50, 14, 1) + zz(92, 40, 17, 2)
+  }[slot];
+  return `<svg class="scene ${slot}" viewBox="0 0 120 120" role="img" aria-label="${slot} study buddy">${back}<g class="bean"><ellipse cx="58" cy="82" rx="27" ry="25" fill="#fff6e6" stroke="${S}" stroke-width="3"/><path d="M54 58q5-10 11-3" ${st}/><ellipse cx="47" cy="107" rx="8" ry="3.6" fill="${S}"/><ellipse cx="69" cy="107" rx="8" ry="3.6" fill="${S}"/>${face}<path d="M31 86q-7 4-7 13" ${st}/>${armR}${front}</g></svg>`;
+}
+
+const GREET = {
+  morning:   ["gm, scholar", "fresh day, fresh notes. what are we studying?"],
+  afternoon: ["post-lunch focus?", "afternoon grind? I got the notes, you got the focus."],
+  evening:   ["lock-in time", "phone down, notes out. let's go."],
+  night:     ["late night cooking?", "grab your notes and get it done."]
+};
+const ICON_FLAME = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4-5z" fill="#ff7a2f"/></svg>';
+const ICON_STAR = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="#e8a920"/></svg>';
+let prevDepth = 0;
+function decorate() {
+  const v = $("view");
+  if (path.length === 0 && !v.querySelector(".hero")) {
+    const slot = slotNow(), saved = favs.get().length;
+    const g = slot === "night" && new Date().getHours() < 5 ? ["still up?", "night owl mode on. let's get it done fast."] : GREET[slot];
+    v.insertAdjacentHTML("afterbegin", `<div class="hero ${slot}"><div class="hero-body"><div class="hero-t">${g[0]}</div><div class="hero-s">${g[1]}</div>
+      <div class="chips"><span class="chip">${ICON_FLAME} ${streak > 1 ? streak + "-day streak" : "day 1, let's go"}</span><span class="chip">${ICON_STAR} ${saved} saved</span></div></div>${sceneSVG(slot)}</div>`);
+    v.insertAdjacentHTML("beforeend", `<p class="foot">made with chaos + caffeine · <b>VAID</b></p>`);
+  }
+  prevDepth = path.length;
+}
+/* slide direction: forward goes in from the right, back from the left */
+const _go = go;
+go = function (p) { $("view").dataset.dir = p.length < path.length ? "b" : "f"; return _go(p); };
+addEventListener("popstate", e => { $("view").dataset.dir = ((e.state && e.state.path) || []).length < prevDepth ? "b" : "f"; });
+
+/* tap the buddy: it hops */
+document.addEventListener("click", e => {
+  const s = e.target.closest && e.target.closest(".scene");
+  if (!s) return;
+  s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop");
+  setTimeout(() => s.classList.remove("hop"), 520);
+  const r = s.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 8); vibrate(10);
+});
+/* tap ripple + tiny haptic */
+document.addEventListener("pointerdown", e => {
+  const t = e.target.closest && e.target.closest(".item,.btn,.star,.pill button,.crumbs button,.ib");
+  if (!t || t.classList.contains("off")) return;
+  const r = t.getBoundingClientRect();
+  t.style.setProperty("--rx", (e.clientX - r.left) + "px"); t.style.setProperty("--ry", (e.clientY - r.top) + "px");
+  t.classList.remove("rip"); void t.offsetWidth; t.classList.add("rip");
+  setTimeout(() => t.classList.remove("rip"), 600);
+  vibrate(6);
+}, { passive: true });
+/* save star: pop + petals */
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-fav]");
+  if (!b || !b.classList.contains("on")) return;
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 12);
+});
+addEventListener("scroll", () => document.querySelector("header").classList.toggle("scrolled", scrollY > 6), { passive: true });
+/* secret: tap the logo 5 times */
+let logoTaps = 0, logoT;
+$("hdrLogo").addEventListener("click", () => {
+  logoTaps++; clearTimeout(logoT); logoT = setTimeout(() => (logoTaps = 0), 900);
+  if (logoTaps >= 5) { logoTaps = 0; for (let i = 0; i < 6; i++) setTimeout(() => burst(Math.random() * innerWidth, innerHeight * 0.3, 10), i * 150); toast("you found the secret 🌸 VAID loves you"); vibrate([20, 40, 20]); }
+});
+render();
 </script>
 </body>
 </html>
