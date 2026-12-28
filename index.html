@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Explore semester-wise notes and syllabus for B.A., B.Sc. and B.Com. students.">
 <link rel="canonical" href="https://studyspace011.github.io/vaid/">
 
@@ -190,67 +190,86 @@ h2::after{content:"";display:block;width:44px;height:4px;margin-top:8px;border-r
 @keyframes starpop{40%{transform:scale(1.3) rotate(-8deg)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after,#hdrName,.hero::after,.wave,.new-tag,#splash::after,.rip::after,#splashName span{animation:none}#view.in :is(.list,.grid)>*,#view.in>:is(.hero,.sheet,.empty,.sec),#view.in[data-dir]{animation:none}}
 
-/* ===== TIME-OF-DAY BUDDY (pure SVG + CSS) ===== */
-.hero{display:flex;align-items:center;gap:6px}
-.hero-body{flex:1;min-width:0;position:relative;z-index:1}
-.hero.morning{background:linear-gradient(135deg,#fffdf5 0%,#fff0c2 60%,#ffe08a 100%)}
-.hero.afternoon{background:linear-gradient(135deg,#f9fcff 0%,#e3f1ff 60%,#fff0cc 100%)}
-.hero.evening{background:linear-gradient(135deg,#fff4ef 0%,#ffd9cf 55%,#d9c9f2 100%)}
-.hero.night{background:linear-gradient(135deg,#2b2750 0%,#3b3470 60%,#4a3f7e 100%);border-color:#55498f}
-.hero.night .hero-t{color:#fff}
-.hero.night .hero-s{color:#cfc8e6}
-.hero.night .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
-.scene{width:108px;height:108px;flex:none;overflow:visible;cursor:pointer;position:relative;z-index:1}
-.scene .bean{animation:bob2 3.2s ease-in-out infinite;transform-origin:58px 108px}
-.scene.night .bean{animation-duration:5s}
-@keyframes bob2{50%{transform:translateY(-3px) scale(1.02,.98)}}
-.scene.hop .bean{animation:hop .5s ease}
-@keyframes hop{40%{transform:translateY(-14px) scale(.95,1.08)}}
-.scene .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.scene .arm{transform-origin:84px 84px;animation:wavearm .9s ease-in-out infinite alternate}
-@keyframes wavearm{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
-.scene .rays{transform-origin:96px 24px;animation:spin 14s linear infinite}
-.scene .cloud{animation:cloud 7s ease-in-out infinite alternate}
-@keyframes cloud{to{transform:translateX(16px)}}
-.scene .pencil{animation:write 1s ease-in-out infinite alternate}
-@keyframes write{from{transform:translate(-3px,1px)}to{transform:translate(6px,-1px)}}
-.scene .steam{animation:steam 2.4s ease-in-out infinite}
-@keyframes steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
-.scene .tw{transform-box:fill-box;transform-origin:center;animation:tw 2s ease-in-out infinite}
-@keyframes tw{50%{opacity:.25;transform:scale(.55)}}
-.scene .z{opacity:0;animation:zz 3s ease-in infinite}
-@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .z{opacity:1}}
+/* ===== VAID RED ===== */
+:root{--bg:#fff;--ink:#171313;--mute:#746b6b;--line:#e9e3e3;--gold:#c8101e;--amber:#c8101e;--brown:#c8101e;--soft:#fff1f2}
+html,body{background:#fff}body::before,body::after{display:none}
+header{background:rgba(255,255,255,.95)}#hdrName{background:none;-webkit-text-fill-color:var(--amber);animation:none;font-size:24px}
+.sem b{background:none;-webkit-text-fill-color:var(--amber)}h2::after{background:var(--amber)}
+.new-tag{background:var(--soft);color:var(--amber)}
+.item,.card{transform-style:preserve-3d;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 0 #f0dfe1,0 14px 24px -16px #8e071266}
+#view{perspective:900px}
+#view.in[data-dir="f"]{animation:turnF .45s ease;transform-origin:left}#view.in[data-dir="b"]{animation:turnB .45s ease;transform-origin:right}
+@keyframes turnF{from{opacity:0;transform:rotateY(22deg)}}@keyframes turnB{from{opacity:0;transform:rotateY(-22deg)}}
+:root{--red:#c8101e}
+#intro{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden;isolation:isolate;transition:opacity .7s ease,visibility .7s}
+#intro:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d9d1d1 .55px,transparent .55px);background-size:5px 5px;opacity:.22}
+.intro-top{position:absolute;top:calc(20px + env(safe-area-inset-top));left:19px;right:19px;display:flex;justify-content:space-between;z-index:5;color:#999;font-size:9px;letter-spacing:.2em}
+.intro-word{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:100%;text-align:center;white-space:nowrap;font:800 clamp(118px,35.5vw,260px)/.92 var(--serif);letter-spacing:-.105em;color:var(--red);z-index:4;padding-right:.10em}
+.intro-word span{display:inline-block;opacity:0;transform:translateY(22px) scale(.92);animation:letter .5s cubic-bezier(.16,1,.3,1) forwards}
+.intro-word span:nth-child(1){animation-delay:.25s}.intro-word span:nth-child(2){animation-delay:.48s}.intro-word span:nth-child(3){animation-delay:.71s}.intro-word span:nth-child(4){animation-delay:.94s}
+.intro-note{position:absolute;top:42%;left:50%;transform:translate(-50%,12px);width:min(82%,410px);text-align:center;z-index:3;opacity:0;animation:noteIn .65s ease 1.35s forwards}
+.intro-note .line{width:38px;height:2px;background:var(--red);margin:0 auto 13px}
+.intro-note strong{display:block;font:600 clamp(17px,4.8vw,23px)/1.35 var(--serif);color:#262020}
+.intro-note small{display:block;margin-top:9px;color:#999;font-size:8px;letter-spacing:.19em}
+.intro-portrait{position:absolute;z-index:2;left:50%;bottom:-2px;width:min(103vw,700px);height:auto;max-height:65%;object-fit:contain;object-position:center bottom;transform:translate(-50%,110%);opacity:0;animation:portraitRise 1.25s cubic-bezier(.16,1,.3,1) 1.08s forwards}
+.intro-bottom{position:absolute;z-index:5;bottom:calc(22px + env(safe-area-inset-bottom));left:20px;right:20px;text-align:center;color:#999;font-size:8px;letter-spacing:.2em;opacity:0;animation:fade .5s ease 2s forwards}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes letter{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes portraitRise{to{transform:translate(-50%,0);opacity:1}}@keyframes noteIn{to{opacity:1;transform:translate(-50%,0)}}@keyframes fade{to{opacity:1}}
+@media(min-width:650px){.intro-word{top:8%;font-size:clamp(210px,25vw,340px)}.intro-portrait{width:min(70vw,720px);max-height:68%}.intro-note{top:39%}}
+@media(max-height:680px){.intro-word{top:7%;font-size:clamp(100px,30vw,160px)}.intro-note{top:36%}.intro-portrait{max-height:56%}}
+@media(prefers-reduced-motion:reduce){.intro-word span,.intro-note,.intro-portrait,.intro-bottom{animation:none;opacity:1}.intro-portrait{transform:translateX(-50%)}}
+.big{font:700 clamp(40px,12vw,62px)/1 var(--serif);letter-spacing:-.04em;margin:6px 0 20px}.big em{font-style:normal;color:var(--amber)}
+h2.small{font-size:19px;margin-bottom:12px}
+.card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.beyond{margin-top:28px;background:linear-gradient(135deg,#fff 60%,#fff1f2)}.beyond h3{font:700 30px/1.1 var(--serif);text-transform:uppercase;color:var(--amber)}
+.card p{color:var(--mute);font-size:14px;margin:6px 0}.card a{color:var(--amber);font-weight:600;font-size:14px;margin-right:12px}
+h4{font:700 22px var(--serif);margin:26px 0 12px}
+.pf{display:flex;gap:16px;align-items:center}.pf img{width:110px;background:#171313;border-radius:12px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}.info .card{margin:0;padding:12px;font-size:13px}.info b{display:block}
+.line{border-left:2px solid #f0c8cc;padding-left:14px}
+.flip{width:100%;height:130px;perspective:800px;margin-bottom:12px}.flip>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip.on>span{transform:rotateY(180deg)}.flip i{position:absolute;inset:0;display:grid;place-items:center;padding:16px;border-radius:18px;border:1px solid var(--line);font-style:normal;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.flip i+i{transform:rotateY(180deg);background:var(--amber);color:#fff}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}.social a,.icons a{text-align:center;text-decoration:none;border:1px solid var(--amber);color:var(--amber);border-radius:12px;padding:11px;font-weight:600}
+.icons{display:flex;gap:10px;justify-content:center;margin-top:22px}.icons a{width:46px;border-radius:50%;font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){#view.in[data-dir]{animation:none}.flip>span{transition:none}}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}.ic.fill{fill:currentColor;stroke:none}
+.social a .ic{margin-right:6px}.social a:last-child{grid-column:1/-1}.star .ic,.tabs .ic{margin-right:6px}.star.on .ic{fill:currentColor}
+.pill button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;min-width:68px}
+.icons a{display:grid;place-items:center;height:46px;padding:0}
+.beyond{position:relative;overflow:hidden;padding:24px 22px}.beyond>*{position:relative;z-index:1}
+.beyond::after{content:"VAID";position:absolute;right:-8px;bottom:-35px;font:800 100px var(--serif);letter-spacing:-.1em;color:#c8101e12;pointer-events:none}
+.intro-word{letter-spacing:0;padding-right:0;font-size:clamp(100px,32vw,250px)}
+@media(min-width:650px){.intro-word{font-size:clamp(200px,23vw,310px)}}
+@media(max-height:680px){.intro-word{font-size:clamp(100px,28vw,160px)}}
+.intro-word span+span{margin-left:.025em}
+.intro-bottom{left:50%;right:auto;translate:-50% 0;white-space:nowrap;background:rgba(255,255,255,.92);color:#555;padding:6px 12px;border-radius:20px}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233a1f0a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fde39a' font-family='Georgia' font-weight='700'%3EV%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div id="splash">
-  <div class="ring"><div class="logo" id="splashLogo"></div></div>
-  <h1 id="splashName"></h1><p id="splashTag"></p>
-  <div class="bar"><i></i></div>
-</div>
+<section id="intro" aria-label="VAID opening animation">
+ <div class="intro-top"><span>PRIVATE NOTES. PUBLIC WORK.</span><span>EST. 2026</span></div>
+ <div class="intro-word" aria-label="VAID"><span>V</span><span>A</span><span>I</span><span>D</span></div>
+ <div class="intro-note"><div class="line"></div><strong>A space to learn. Lore to tell.</strong><small>ACADEMICS · IDEAS · PERSONAL ARCHIVE</small></div>
+ <img class="intro-portrait" src="portrait.webp" alt="Anonymous VAID portrait">
+ <div class="intro-bottom">WHO'S BEHIND THE INITIALS</div>
+</section>
 <header>
-  <button class="ib" id="back" aria-label="Back" hidden>←</button>
+  <button class="ib" id="back" aria-label="Back" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="brand"><div class="logo" id="hdrLogo"></div><span id="hdrName"></span></div>
 </header>
 <main><nav class="crumbs" id="crumbs" aria-label="Path"></nav><div id="view"></div></main>
-<div class="pill">
-  <button id="home" class="active">Home</button>
-  <button id="favBtn">★ Saved</button>
-  <button id="recentBtn">Recent</button>
-  <button id="reqBtn">Ask</button>
-</div>
+<div class="pill"><button id="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button id="projBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Projects</button><button id="libBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Library</button><button id="aboutBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0"/></svg>About</button></div>
 <div id="modal" role="dialog" aria-modal="true"><div class="box">
-  <h3>Ask for notes 🙋</h3>
-  <p>msg is ready. tweak it if you want, then hit send and I'll look into it.</p>
+  <h3>Request notes</h3>
+  <p>Msg's ready. Edit if you want, then send.</p>
   <textarea id="reqText"></textarea>
-  <div class="btns"><button class="btn" id="sendMail">Send it 📩</button></div>
+  <div class="btns"><button class="btn" id="sendMail">Send it</button></div>
   <div class="contact">
-    <b>About &amp; Contact</b>
-    <p>Vaid is a student resource portal for semester-wise Notes & Syllabus - bcz apparently surviving college without academic trauma wasn’t difficult enough 💀
-For suggestions, corrections, or Study Materials, feel free to contact me. I’ll try to help, assuming life allows me to 🌚</p>
+    <b>Hit me up</b>
+    <p>VAID = sem-wise notes + syllabus. College is already a lot, this part shouldn't be. Fixes, ideas or material? Text me.</p>
     <div class="contact-links"><a href="https://wa.me/917979016680" target="_blank" rel="noopener">WhatsApp: +91 79 7901 6680</a><a href="mailto:studyspace.ba@gmail.com">studyspace.ba@gmail.com</a></div>
   </div>
   <p style="margin:12px 0 0;text-align:center"><button class="link" id="closeModal">Close</button></p>
@@ -259,21 +278,23 @@ For suggestions, corrections, or Study Materials, feel free to contact me. I’l
 
 <div id="toast"></div>
 
+<script src="about.js"></script>
 <script>
 /* ===================== SITE SETTINGS ===================== */
+const STAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.500-2.900-5.500 2.900 1-6.200L3 9.6l6.200-.9z"/></svg>';
 const CFG = {
   brand: "VAID",
   tagline: "notes that actually show up",
-  logo: "logo.jpg",
+  logo: "logo.webp",
   email: "studyspace.ba@gmail.com"
 };
 
 const STREAMS = { ba: "B.A.", bsc: "B.Sc.", bcom: "B.Com." };
 const GROUPS = {
-  MAJOR: { label: "Major (MJC)", note: "Your main subject", types: ["MJC"] },
-  MINOR: { label: "Minor (MIC)", note: "Your secondary subject", types: ["MIC"] },
-  MDC:   { label: "MDC", note: "Multidisciplinary course", types: ["MDC"] },
-  OTHER: { label: "Other subjects", note: "AEC, SEC, VAC, Internship and Project", types: ["AEC", "SEC", "VAC", "INT", "RP"] }
+  MAJOR: { label: "Major (MJC)", note: "Your main", types: ["MJC"] },
+  MINOR: { label: "Minor (MIC)", note: "Your side quest", types: ["MIC"] },
+  MDC:   { label: "MDC", note: "Multidisciplinary", types: ["MDC"] },
+  OTHER: { label: "Other subjects", note: "AEC, SEC, VAC, INT, Project", types: ["AEC", "SEC", "VAC", "INT", "RP"] }
 };
 const KEYS = ["ba", "bsc", "bcom", "common"];
 const $ = id => document.getElementById(id);
@@ -288,10 +309,9 @@ let path = [], lastStream = "ba", rid = 0, crumbList = [];
 
 /* ===================== BRAND / SPLASH ===================== */
 const logoHTML = `<img src="${esc(CFG.logo)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(CFG.brand[0])}'))">`;
-["splashLogo", "hdrLogo"].forEach(id => { $(id).innerHTML = logoHTML; });
-$("splashName").textContent = $("hdrName").textContent = CFG.brand;
-$("splashTag").textContent = CFG.tagline;
-setTimeout(() => $("splash").classList.add("out"), 2500);
+["hdrLogo"].forEach(id => { $(id).innerHTML = logoHTML; });
+$("hdrName").textContent = CFG.brand;
+setTimeout(() => $("intro").classList.add("done"), 3300);
 
 /* ===================== LOCAL STORAGE ===================== */
 function readStore(key, fallback = []) {
@@ -399,9 +419,9 @@ function fileState(paper, kind) {
   const key = `${paper.id}:${kind}`;
   const state = fileChecks.get(key);
   const name = kind === "notes" ? "Notes" : "Syllabus";
-  if (state === true) return `${name} is up ✅`;
-  if (state === false) return `${name} not up yet 😭`;
-  if (checkFailed.has(key)) return `${name} status unknown 🤷`;
+  if (state === true) return `${name} just dropped`;
+  if (state === false) return `${name} not up yet`;
+  if (checkFailed.has(key)) return `${name} status: idk`;
   return `Hunting for ${name.toLowerCase()}…`;
 }
 function isNew(paper) {
@@ -433,8 +453,9 @@ addEventListener("popstate", event => {
 });
 $("back").onclick = () => history.back();
 $("home").onclick = () => go([]);
-$("favBtn").onclick = () => go(["fav"]);
-$("recentBtn").onclick = () => go(["recent"]);
+$("libBtn").onclick = () => go(["fav"]);
+$("projBtn").onclick = () => go(["projects"]);
+$("aboutBtn").onclick = () => go(["about"]);
 
 const groupOf = type => Object.keys(GROUPS).find(key => GROUPS[key].types.includes(type));
 const pool = () => path[2] === "OTHER" ? DATA.common : DATA[path[1]];
@@ -442,8 +463,7 @@ const sel = () => (pool() || []).filter(paper => paper.sem === Number(path[0]) &
 
 /* Breadcrumbs: every crumb knows exactly which path it opens. */
 function buildCrumbs() {
-  if (path[0] === "fav") return [{ label: "Saved Papers", to: ["fav"] }];
-  if (path[0] === "recent") return [{ label: "Recently Viewed", to: ["recent"] }];
+  if (["fav","recent","projects","about"].includes(path[0])) return [];
   const other = path[2] === "OTHER";
   const out = [];
   if (path.length > 0) out.push({ label: `Semester ${path[0]}`, to: path.slice(0, 1) });
@@ -484,8 +504,8 @@ function requestText(paper, kind = "notes") {
 }
 
 /* ===================== SMALL UI PIECES ===================== */
-const empty = (message, id = "", kind = "notes") => `<div class="empty"><p>${esc(message)}</p><button class="btn" data-req="${esc(id)}" data-what="${esc(kind)}">Ask for notes</button></div>`;
-const item = (label, note, attr, cls = "") => `<button class="item ${cls}" ${attr}><span><b>${esc(label)}</b>${note ? `<small>${esc(note)}</small>` : ""}</span><span class="go">›</span></button>`;
+const empty = (message, id = "", kind = "notes") => `<div class="empty"><p>${esc(message)}</p><button class="btn" data-req="${esc(id)}" data-what="${esc(kind)}">Request notes</button></div>`;
+const item = (label, note, attr, cls = "") => `<button class="item ${cls}" ${attr}><span><b>${esc(label)}</b>${note ? `<small>${esc(note)}</small>` : ""}</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>`;
 
 function errorView(error) {
   const hint = location.protocol === "file:"
@@ -497,10 +517,10 @@ function errorView(error) {
 
 function missHTML(title, paper, kind) {
   return `<b>${esc(title)}</b><div class="btns"><span class="btn off">View</span><span class="btn off">Download</span></div>
-    <p class="miss">Not uploaded yet 😭 <button class="link" data-req="${esc(paper.id)}" data-what="${kind}">ask me for it</button></p>`;
+    <p class="miss">Not up yet. <button class="link" data-req="${esc(paper.id)}" data-what="${kind}">Request it</button></p>`;
 }
 function fileRow(title, paper, kind) {
-  return `<div class="row" data-kind="${kind}" data-title="${esc(title)}"><b>${esc(title)}</b><p class="miss">Hunting for the file…</p></div>`;
+  return `<div class="row" data-kind="${kind}" data-title="${esc(title)}"><b>${esc(title)}</b><p class="miss">Finding the file…</p></div>`;
 }
 function paintFileRow(paper, kind) {
   const row = document.querySelector(`.row[data-kind="${kind}"]`);
@@ -526,7 +546,7 @@ function paperCard(paper) {
   return `<button class="item" data-push="${esc(paper.id)}">
     <span><span class="code">${esc(paper.code)}${newTag(paper)}</span><b>${esc(paper.name)}</b>
     <small>${esc(credits)}</small><small class="status-line" data-note-status="${esc(paper.id)}">${esc(fileState(paper, "notes"))}</small></span>
-    <span class="go">›</span></button>`;
+    <span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>`;
 }
 async function refreshPaperStatuses(papers, renderId) {
   await Promise.all(papers.map(paper => checkFile(paper, "notes")));
@@ -547,7 +567,7 @@ async function refreshDepartmentCounts(departments, papers, renderId) {
   });
 }
 function paperCollectionView(title, subtitle, papers, actionLabel = "Open") {
-  if (!papers.length) return `<h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p><div class="empty"><p>Nothing here yet 👀 go explore.</p></div>`;
+  if (!papers.length) return `<h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p><div class="empty"><p>It's empty rn. Go explore.</p></div>`;
   return `<h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p><div class="list">${papers.map(paper => {
     const meta = [STREAMS[paper.st], `Semester ${paper.sem}`, paper.dept !== "Common" ? paper.dept : ""].filter(Boolean).join(" · ");
     return `
@@ -571,8 +591,9 @@ async function render() {
   const isFav = path[0] === "fav", isRecent = path[0] === "recent";
   $("back").hidden = depth === 0;
   $("home").classList.toggle("active", depth === 0);
-  $("favBtn").classList.toggle("active", isFav);
-  $("recentBtn").classList.toggle("active", isRecent);
+  $("libBtn").classList.toggle("active", isFav || isRecent);
+  $("projBtn").classList.toggle("active", path[0] === "projects");
+  $("aboutBtn").classList.toggle("active", path[0] === "about");
 
   /* Which data files does this screen need? */
   let needed = [];
@@ -581,7 +602,7 @@ async function render() {
   else if (depth === 2) ensure(path[1]).catch(() => {}); // quietly warm up the next screen
 
   if (needed.length) {
-    if (needed.some(key => !DATA[key])) view.innerHTML = `<p class="sub">Loading the goods…</p>`;
+    if (needed.some(key => !DATA[key])) view.innerHTML = `<p class="sub">Loading, one sec…</p>`;
     const results = await Promise.allSettled(needed.map(ensure));
     if (renderId !== rid) return;
     const failures = results.filter(result => result.status === "rejected");
@@ -600,51 +621,58 @@ async function render() {
   $("crumbs").innerHTML = crumbList.map((crumb, index) => `<button data-crumb="${index}">${esc(crumb.label)}</button>`).join("");
   $("crumbs").style.display = crumbList.length ? "flex" : "none";
 
-  if (isFav) {
+  const tabs = `<div class="tabs"><button class="btn ${isFav ? "" : "alt"}" data-nav="fav">${STAR}Saved</button><button class="btn ${isRecent ? "" : "alt"}" data-nav="recent">Recent</button></div>`;
+  if (path[0] === "projects") {
+    view.innerHTML = projectsHTML();
+  } else if (path[0] === "about") {
+    view.innerHTML = aboutHTML();
+  } else if (isFav) {
     const papers = favs.get().slice().reverse().map(id => BYID[id]).filter(Boolean);
-    view.innerHTML = paperCollectionView("Saved Papers", "your stash ✨ saved on this phone only", papers);
+    view.innerHTML = tabs + paperCollectionView("Saved Papers", "Your stash. Stays on this phone.", papers);
     refreshPaperStatuses(papers, renderId);
   } else if (isRecent) {
     const papers = recents.get().map(id => BYID[id]).filter(Boolean);
-    view.innerHTML = paperCollectionView("Recently Viewed", "the last 5 papers you opened", papers);
+    view.innerHTML = tabs + paperCollectionView("Recently Viewed", "Your last 5 opens.", papers);
     refreshPaperStatuses(papers, renderId);
   } else if (depth === 0) {
-    view.innerHTML = `<h2>Which sem are we surviving?</h2><p class="sub">Tap a sem and grab your notes + syllabus. no stress, I got you.</p><div class="grid">` +
-      [1, 2, 3, 4, 5, 6, 7, 8].map(semester => `<button class="item sem" data-push="${semester}"><b>${semester}</b><small>Semester</small></button>`).join("") + `</div>`;
+    view.innerHTML = `<h1 class="big">Learn. Build.<br><em>Leave a mark.</em></h1><h2 class="small">Which sem are we cooking?</h2><div class="grid">` +
+      [1,2,3,4,5,6,7,8].map(n => `<button class="item sem" data-push="${n}"><b>${n}</b><small>Semester</small></button>`).join("") + `</div>
+      <div class="card beyond"><h3>Beyond the notes</h3><p>Meet the human behind VAID. Projects, wins, Ls, all of it.</p><button class="btn" data-nav="about">Meet me</button></div>
+      <div class="icons">${SOCIAL.map(x => `<a href="${x[2]}" target="_blank" rel="noopener" aria-label="${x[0]}">${x[1]}</a>`).join("")}</div><p class="foot">VAID</p>`;
   } else if (depth === 1) {
-    view.innerHTML = `<h2>What's your stream?</h2><p class="sub">Semester ${esc(path[0])}</p><div class="list">` +
+    view.innerHTML = `<h2>Pick your stream</h2><p class="sub">Semester ${esc(path[0])}</p><div class="list">` +
       Object.entries(STREAMS).map(([key, label]) => item(label, "", `data-push="${key}"`)).join("") + `</div>`;
   } else if (!STREAMS[path[1]] || (depth >= 3 && !GROUPS[path[2]])) {
-    view.innerHTML = `<div class="empty"><p>This page does not exist.</p><button class="btn" data-home="1">Go to Home</button></div>`;
+    view.innerHTML = `<div class="empty"><p>This page ain't real.</p><button class="btn" data-home="1">Go home</button></div>`;
   } else if (depth === 2) {
-    view.innerHTML = `<h2>What are we studying?</h2><p class="sub">${esc(STREAMS[path[1]])} · Semester ${esc(path[0])}</p><div class="list">` +
+    view.innerHTML = `<h2>What's the vibe?</h2><p class="sub">${esc(STREAMS[path[1]])} · Semester ${esc(path[0])}</p><div class="list">` +
       Object.entries(GROUPS).map(([key, group]) => item(group.label, group.note, `data-group="${key}"`)).join("") + `</div>`;
   } else if (depth === 3) {
     const papers = sel();
     const departments = [...new Set(papers.map(paper => paper.dept))].sort();
     const departmentHTML = departments.map((department, index) => {
       const count = papers.filter(paper => paper.dept === department).length;
-      return `<button class="item" data-push="${esc(department)}"><span><b>${esc(department)}</b><small>${count} ${count === 1 ? "paper" : "papers"}</small><small class="dept-count" data-dept-count="${index}">Checking notes…</small></span><span class="go">›</span></button>`;
+      return `<button class="item" data-push="${esc(department)}"><span><b>${esc(department)}</b><small>${count} ${count === 1 ? "paper" : "papers"}</small><small class="dept-count" data-dept-count="${index}">Checking notes…</small></span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>`;
     }).join("");
-    view.innerHTML = `<h2>Pick your department</h2><p class="sub">${esc(GROUPS[path[2]].label)}</p>` +
-      (departments.length ? `<div class="list">${departmentHTML}</div>` : empty("No departments are available for this course yet. 3rd sem ke baad MDC paper hat jata he. (wese hi jese wo tumhare life chali gyi thi)"));
+    view.innerHTML = `<h2>Pick your dept</h2><p class="sub">${esc(GROUPS[path[2]].label)}</p>` +
+      (departments.length ? `<div class="list">${departmentHTML}</div>` : empty("No depts here yet. MDC dips after sem 3. Like your ex."));
     refreshDepartmentCounts(departments, papers, renderId);
   } else if (depth === 4) {
     const all = sel();
     const papers = path[2] === "OTHER" ? all : all.filter(paper => paper.dept === path[3]);
-    view.innerHTML = `<h2>${path[2] === "OTHER" ? "Other Subjects" : esc(path[3])}</h2><p class="sub">Which paper is haunting you?</p>` +
-      (papers.length ? `<div class="list">${papers.map(paperCard).join("")}</div>` : empty("No papers have been added for this department yet."));
+    view.innerHTML = `<h2>${path[2] === "OTHER" ? "Other Subjects" : esc(path[3])}</h2><p class="sub">Which paper's got you cooked?</p>` +
+      (papers.length ? `<div class="list">${papers.map(paperCard).join("")}</div>` : empty("No papers here yet."));
     refreshPaperStatuses(papers, renderId);
   } else if (depth === 5) {
     const paper = BYID[path[4]];
-    if (!paper) { view.innerHTML = `<div class="empty"><p>Paper not found.</p><button class="btn" data-home="1">Go to Home</button></div>`; return; }
+    if (!paper) { view.innerHTML = `<div class="empty"><p>Paper's missing.</p><button class="btn" data-home="1">Go home</button></div>`; return; }
     const saved = favs.get().includes(paper.id);
-    view.innerHTML = `<div class="sheet"><div class="top"><span class="code">${esc(paper.code)}${newTag(paper)}</span><button class="star ${saved ? "on" : ""}" data-fav="${esc(paper.id)}">${saved ? "★ Saved" : "☆ Save"}</button></div>
+    view.innerHTML = `<div class="sheet"><div class="top"><span class="code">${esc(paper.code)}${newTag(paper)}</span><button class="star ${saved ? "on" : ""}" data-fav="${esc(paper.id)}">${STAR}${saved ? "Saved" : "Save"}</button></div>
       <h3>${esc(paper.name)}</h3><div class="meta">${paper.dept !== "Common" ? esc(paper.dept) + " · " : ""}Semester ${esc(paper.sem)}${paper.cr ? " · " + esc(paper.cr) + " credits" : ""}</div>
       ${fileRow("Syllabus", paper, "syllabus")}${fileRow("Notes", paper, "notes")}</div>`;
     verifyPaperFiles(paper, renderId);
   } else {
-    view.innerHTML = `<div class="empty"><p>This page does not exist.</p><button class="btn" data-home="1">Go to Home</button></div>`;
+    view.innerHTML = `<div class="empty"><p>This page ain't real.</p><button class="btn" data-home="1">Go home</button></div>`;
   }
   view.classList.remove("in");
   void view.offsetWidth;
@@ -660,6 +688,8 @@ document.addEventListener("click", event => {
     const crumb = crumbList[Number(data.crumb)];
     return crumb && go(crumb.to);
   }
+  if (data.nav) return go([data.nav]);
+  if (button.classList.contains("flip")) return void button.classList.toggle("on");
   if (data.home !== undefined) return go([]);
   if (data.retry !== undefined) return render();
   if (data.group) return go(data.group === "OTHER" ? [...path, data.group, "Common"] : [...path, data.group]);
@@ -673,10 +703,10 @@ document.addEventListener("click", event => {
   }
   if (data.fav) {
     const on = toggleFav(data.fav);
-    toast(on ? "Saved ⭐ future you says thanks" : "Removed. it's fine, we move on");
+    toast(on ? "Saved. W move." : "Removed. We move.");
     if (data.refresh) return render();
     button.className = `star${on ? " on" : ""}`;
-    button.textContent = on ? "★ Saved" : "☆ Save";
+    button.innerHTML = STAR + (on ? "Saved" : "Save");
     return;
   }
   if (data.req !== undefined) return openRequest(requestText(BYID[data.req], data.what === "syllabus" ? "syllabus" : "notes"));
@@ -692,7 +722,6 @@ function closeModal() {
   $("modal").classList.remove("on");
   document.body.classList.remove("lock");
 }
-$("reqBtn").onclick = () => openRequest(requestText(null));
 $("closeModal").onclick = closeModal;
 $("modal").onclick = event => { if (event.target.id === "modal") closeModal(); };
 addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
@@ -727,83 +756,38 @@ function burst(x, y, n = 8) {
     setTimeout(() => p.remove(), 1200);
   }
 }
-const _render = render;
-render = async function () { const r = await _render.apply(this, arguments); decorate(); return r; };
-
-/* ===================== VAID POLISH: motion, streak, vibes ===================== */
-$("splashName").innerHTML = [...CFG.brand].map((c, i) => `<span style="--d:${i * 110}ms">${esc(c)}</span>`).join("");
-
-const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-let streak = 1;
-{ const s = readStore("vaid_streak", []), t = dayKey(), y = dayKey(new Date(Date.now() - 864e5));
-  streak = s[0] === t ? (s[1] || 1) : s[0] === y ? (s[1] || 0) + 1 : 1;
-  if (s[0] !== t) writeStore("vaid_streak", [t, streak]); }
-/* time-of-day buddy: pure SVG + CSS, no images, no emoji */
-function slotNow() {
-  const h = new Date().getHours();
-  return h < 5 || h >= 22 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
-}
-function sceneSVG(slot) {
-  const S = "#3a1f0a", st = `stroke="${S}" stroke-width="3.4" stroke-linecap="round" fill="none"`;
-  const star = (x, y, d = 0) => `<g transform="translate(${x} ${y})"><path class="tw" style="animation-delay:${d}s" d="M0-6L1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z" fill="#ffd95a"/></g>`;
-  const rays = [...Array(8)].map((_, i) => { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
-    return `<line x1="${(96 + 12 * c).toFixed(1)}" y1="${(24 + 12 * s).toFixed(1)}" x2="${(96 + 17 * c).toFixed(1)}" y2="${(24 + 17 * s).toFixed(1)}"/>`; }).join("");
-  const zz = (x, y, size, d) => `<text class="z" style="animation-delay:${d}s" x="${x}" y="${y}" font-size="${size}" font-family="Georgia,serif" font-weight="700" fill="#cfc8ff">z</text>`;
-  const back = {
-    morning:   `<g class="rays" stroke="#ffc933" stroke-width="3" stroke-linecap="round">${rays}</g><circle cx="96" cy="24" r="9" fill="#ffc933"/>`,
-    afternoon: `<g class="cloud"><ellipse cx="26" cy="27" rx="15" ry="7" fill="#fff"/><ellipse cx="36" cy="21" rx="10" ry="8" fill="#fff"/></g>`,
-    evening:   star(22, 24) + star(98, 34, .6) + star(82, 14, 1.2),
-    night:     `<path d="M94.6 13A12 12 0 1 0 106.7 27.6A9.5 9.5 0 0 1 94.6 13Z" fill="#ffe08a"/>` + star(20, 24) + star(58, 12, .8) + star(106, 62, 1.4)
-  }[slot];
-  const face = (slot === "night"
-    ? `<path d="M43 80q5 4 10 0M63 80q5 4 10 0" ${st.replace("3.4", "3")}/>`
-    : `<g class="eyes"><circle cx="48" cy="80" r="3.4" fill="${S}"/><circle cx="68" cy="80" r="3.4" fill="${S}"/></g>`) +
-    `<ellipse cx="41" cy="88" rx="4.5" ry="2.8" fill="#f6a8bb" opacity=".85"/><ellipse cx="75" cy="88" rx="4.5" ry="2.8" fill="#f6a8bb" opacity=".85"/><path d="M54 88q4 4 8 0" ${st.replace("3.4", "2.6")}/>`;
-  const armR = slot === "morning"
-    ? `<g class="arm"><path d="M84 84q12-3 15-19" ${st}/><circle cx="99" cy="63" r="3.6" fill="#fff6e6" stroke="${S}" stroke-width="2.4"/></g>`
-    : `<path d="M85 86q7 4 7 13" ${st}/>`;
-  const front = {
-    morning: "",
-    afternoon: `<rect x="62" y="98" width="42" height="14" rx="3" fill="#fff" stroke="${S}" stroke-width="2.5"/><path d="M68 103h30M68 108h20" stroke="#e8b9c7" stroke-width="2" stroke-linecap="round"/><g class="pencil"><path d="M80 98l13-13" stroke="#e8a920" stroke-width="4.6" stroke-linecap="round"/><path d="M78 100.5l2-2.6" stroke="${S}" stroke-width="3" stroke-linecap="round"/></g>`,
-    evening: `<path d="M24 100q15-6 22 0 7-6 22 0v12q-15-6-22 0-7-6-22 0z" fill="#fff" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 100v12" stroke="${S}" stroke-width="2"/><path d="M81 99h17v9a8.5 8.5 0 0 1-17 0z" fill="#fff" stroke="${S}" stroke-width="2.5"/><path d="M98 102h2.5a3.5 3.5 0 0 1 0 7H97" fill="none" stroke="${S}" stroke-width="2.5"/><g class="steam"><path d="M86 94q-3-4 0-8M93 94q-3-4 0-8" fill="none" stroke="#c9b3a6" stroke-width="2.5" stroke-linecap="round"/></g>`,
-    night: zz(78, 60, 11, 0) + zz(85, 50, 14, 1) + zz(92, 40, 17, 2)
-  }[slot];
-  return `<svg class="scene ${slot}" viewBox="0 0 120 120" role="img" aria-label="${slot} study buddy">${back}<g class="bean"><ellipse cx="58" cy="82" rx="27" ry="25" fill="#fff6e6" stroke="${S}" stroke-width="3"/><path d="M54 58q5-10 11-3" ${st}/><ellipse cx="47" cy="107" rx="8" ry="3.6" fill="${S}"/><ellipse cx="69" cy="107" rx="8" ry="3.6" fill="${S}"/>${face}<path d="M31 86q-7 4-7 13" ${st}/>${armR}${front}</g></svg>`;
-}
-
-const GREET = {
-  morning:   ["gm, scholar", "fresh day, fresh notes. what are we studying?"],
-  afternoon: ["post-lunch focus?", "afternoon grind? I got the notes, you got the focus."],
-  evening:   ["lock-in time", "phone down, notes out. let's go."],
-  night:     ["late night cooking?", "grab your notes and get it done."]
-};
-const ICON_FLAME = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4-5z" fill="#ff7a2f"/></svg>';
-const ICON_STAR = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="#e8a920"/></svg>';
 let prevDepth = 0;
-function decorate() {
-  const v = $("view");
-  if (path.length === 0 && !v.querySelector(".hero")) {
-    const slot = slotNow(), saved = favs.get().length;
-    const g = slot === "night" && new Date().getHours() < 5 ? ["still up?", "night owl mode on. let's get it done fast."] : GREET[slot];
-    v.insertAdjacentHTML("afterbegin", `<div class="hero ${slot}"><div class="hero-body"><div class="hero-t">${g[0]}</div><div class="hero-s">${g[1]}</div>
-      <div class="chips"><span class="chip">${ICON_FLAME} ${streak > 1 ? streak + "-day streak" : "day 1, let's go"}</span><span class="chip">${ICON_STAR} ${saved} saved</span></div></div>${sceneSVG(slot)}</div>`);
-    v.insertAdjacentHTML("beforeend", `<p class="foot">made with chaos + caffeine · <b>VAID</b></p>`);
-  }
-  prevDepth = path.length;
-}
+const _render = render;
+render = async function () { await _render(); prevDepth = path.length; };
+const SOCIAL = [["Instagram", "<svg class=\"ic fill\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>", "https://instagram.com/vaid_011"], ["Telegram", "<svg class=\"ic fill\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/></svg>", "https://t.me/silent_batchmate"], ["GitHub", "<svg class=\"ic fill\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>", "https://github.com/studyspace011"], ["Email", "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v14H3zM3 6l9 7 9-7\"/></svg>", "mailto:studyspace.ba@gmail.com"], ["WhatsApp", "<svg class=\"ic fill\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>", "https://wa.me/917979016680"]];
+const ABOUT = window.ABOUT || {};
+const links = l => (l || []).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("");
+const cards = list => (list || []).map(e => `<div class="card"><b>${esc(e.title)}</b>${e.date ? `<p>${esc(e.date)}</p>` : ""}<p>${esc(e.text)}</p>${links(e.links)}</div>`).join("");
+const projectsHTML = () => `<h2>Stuff I build</h2><p class="sub">Some live, some still cooking.</p>${cards(ABOUT.projects) || '<div class="empty"><p>about.js did not load.</p></div>'}`;
+const aboutHTML = () => `<div class="card pf"><img src="profile.webp" alt=""><div><h2>No name. Just work.</h2><p>Student. Builder. Still loading.</p></div></div>
+  <p class="sub">Eco undergrad, computer operator by day, self-taught builder.</p>
+  <div class="info">${[["Degree","Bachelor of Arts"],["Department","Economics"],["College","Marwari College"],["University","Purnia University"],["Session","2024–2028"],["Status","Undergraduate"]].map(x => `<div class="card">${x[0]}<b>${x[1]}</b></div>`).join("")}</div>
+  <h4>Projects</h4><div class="card"><p>${(ABOUT.projects || []).map(x => esc(x.title)).join(", ")}</p><button class="btn" data-nav="projects">See all</button></div>
+  <h4>The lore so far</h4><div class="line">${cards(ABOUT.journey)}</div>
+  <h4>Small W's</h4>${cards(ABOUT.wins)}
+  <h4>The L's, honestly</h4><p class="sub">Tap to flip.</p>${(ABOUT.failures || []).map(f => `<button class="flip"><span><i>${esc(f[0])}</i><i>${esc(f[1])}</i></span></button>`).join("")}
+  <h4>Slide in</h4><div class="social">${SOCIAL.map(x => `<a href="${x[2]}" target="_blank" rel="noopener">${x[1]} ${x[0]}</a>`).join("")}</div>`;
 /* slide direction: forward goes in from the right, back from the left */
 const _go = go;
 go = function (p) { $("view").dataset.dir = p.length < path.length ? "b" : "f"; return _go(p); };
 addEventListener("popstate", e => { $("view").dataset.dir = ((e.state && e.state.path) || []).length < prevDepth ? "b" : "f"; });
 
-/* tap the buddy: it hops */
-document.addEventListener("click", e => {
-  const s = e.target.closest && e.target.closest(".scene");
-  if (!s) return;
-  s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop");
-  setTimeout(() => s.classList.remove("hop"), 520);
-  const r = s.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 8); vibrate(10);
-});
+/* 3D tilt */
+let tilted;
+const untilt = () => { if (tilted) tilted.style.transform = ""; tilted = null; };
+document.addEventListener("pointerdown", e => {
+  const t = e.target.closest(".item,.card");
+  if (!t || REDUCE) return;
+  const r = t.getBoundingClientRect();
+  t.style.transform = `perspective(600px) rotateX(${(0.5 - (e.clientY - r.top) / r.height) * 10}deg) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 10}deg) scale(.98)`;
+  tilted = t;
+}, { passive: true });
+["pointerup","pointercancel"].forEach(n => addEventListener(n, untilt));
 /* tap ripple + tiny haptic */
 document.addEventListener("pointerdown", e => {
   const t = e.target.closest && e.target.closest(".item,.btn,.star,.pill button,.crumbs button,.ib");
@@ -829,6 +813,7 @@ $("hdrLogo").addEventListener("click", () => {
   if (logoTaps >= 5) { logoTaps = 0; for (let i = 0; i < 6; i++) setTimeout(() => burst(Math.random() * innerWidth, innerHeight * 0.3, 10), i * 150); toast("you found the secret 🌸 VAID loves you"); vibrate([20, 40, 20]); }
 });
 render();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
