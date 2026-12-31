@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="A student guide to Ph.D. eligibility after a 4-Year UG, NET categories, selection and coursework.">
+<title>Article 02 - Ph.D. Ka Roadmap | VAID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8101e;--ink:#171313;--mute:#746b6b;--line:#e9e3e3;--soft:#fff1f2;--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{background:#fff;color:var(--ink);font:16px/1.7 var(--sans);padding-bottom:30px}
+a{color:inherit}button{font:inherit}
+#intro{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden;isolation:isolate;transition:opacity .7s ease,visibility .7s}
+#intro:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d9d1d1 .55px,transparent .55px);background-size:5px 5px;opacity:.22}
+.intro-top{position:absolute;top:calc(20px + env(safe-area-inset-top));left:19px;right:19px;display:flex;justify-content:space-between;z-index:5;color:#999;font-size:9px;letter-spacing:.2em}
+.intro-word{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:100%;text-align:center;white-space:nowrap;font:800 clamp(100px,32vw,250px)/.92 var(--serif);letter-spacing:0;color:var(--red);z-index:4}
+.intro-word span{display:inline-block;opacity:0;transform:translateY(22px) scale(.92);animation:letter .5s cubic-bezier(.16,1,.3,1) forwards}
+.intro-word span:nth-child(1){animation-delay:.25s}.intro-word span:nth-child(2){animation-delay:.48s}.intro-word span:nth-child(3){animation-delay:.71s}.intro-word span:nth-child(4){animation-delay:.94s}
+.intro-word span+span{margin-left:.025em}
+.intro-note{position:absolute;top:42%;left:50%;transform:translate(-50%,12px);width:min(82%,410px);text-align:center;z-index:3;opacity:0;animation:noteIn .65s ease 1.35s forwards}
+.intro-note .line{width:38px;height:2px;background:var(--red);margin:0 auto 13px}
+.intro-note strong{display:block;font:600 clamp(17px,4.8vw,23px)/1.35 var(--serif);color:#262020}
+.intro-note small{display:block;margin-top:9px;color:#999;font-size:8px;letter-spacing:.19em}
+.intro-portrait{position:absolute;z-index:2;left:50%;bottom:-2px;width:min(103vw,700px);height:auto;max-height:65%;object-fit:contain;object-position:center bottom;transform:translate(-50%,110%);opacity:0;animation:portraitRise 1.25s cubic-bezier(.16,1,.3,1) 1.08s forwards}
+.intro-bottom{position:absolute;z-index:5;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;white-space:nowrap;background:rgba(255,255,255,.92);color:#555;padding:6px 12px;border-radius:20px;font-size:8px;letter-spacing:.2em;opacity:0;animation:fade .5s ease 2s forwards}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes letter{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes portraitRise{to{transform:translate(-50%,0);opacity:1}}@keyframes noteIn{to{opacity:1;transform:translate(-50%,0)}}@keyframes fade{to{opacity:1}}
+@media(min-width:650px){.intro-word{top:8%;font-size:clamp(200px,23vw,310px)}.intro-portrait{width:min(70vw,720px);max-height:68%}.intro-note{top:39%}}
+@media(max-height:680px){.intro-word{top:7%;font-size:clamp(100px,28vw,160px)}.intro-note{top:36%}.intro-portrait{max-height:56%}}
+@media(prefers-reduced-motion:reduce){.intro-word span,.intro-note,.intro-portrait,.intro-bottom{animation:none;opacity:1}.intro-portrait{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:13px max(20px,calc((100vw - 850px)/2));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:800 22px var(--serif);letter-spacing:.22em;color:var(--red);text-decoration:none}
+.header-note{font-size:9px;letter-spacing:.16em;color:#999;text-transform:uppercase}
+main{width:min(100% - 36px,760px);margin:0 auto}
+.article-head{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--red)}
+h1{font:700 clamp(38px,8vw,66px)/1.06 var(--serif);letter-spacing:-.045em;margin:18px 0 15px}
+.deck{font-size:17px;line-height:1.65;color:var(--mute);max-width:650px}
+.byline{display:flex;align-items:center;gap:12px;margin-top:25px;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.byline strong{color:var(--ink);font-weight:700}
+.article-body{padding:30px 0}
+.intro-copy{font-size:17px;line-height:1.85;margin-bottom:22px}
+.notice{border-left:3px solid var(--red);background:var(--soft);padding:18px 20px;border-radius:0 14px 14px 0;margin:22px 0 34px}
+.notice strong{color:var(--red)}
+h2{font:700 29px/1.2 var(--serif);letter-spacing:-.02em;margin:42px 0 14px}
+h3{font:700 19px/1.35 var(--serif);margin:22px 0 9px}
+p{margin:0 0 14px}ul{padding-left:22px;margin:8px 0 18px}li{padding-left:4px;margin:7px 0}
+strong{font-weight:700}
+.compare{width:100%;border-collapse:collapse;margin:18px 0 25px;font-size:14px}
+.compare th{text-align:left;background:#21191a;color:#fff;padding:12px}
+.compare td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare tr:nth-child(even) td{background:#fffafa}
+.tag{display:inline-block;background:var(--soft);color:var(--red);border-radius:30px;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.point{border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;background:#fff;box-shadow:0 10px 24px -22px #8e0712}
+.point h3{margin:0 0 7px}.point p:last-child{margin-bottom:0}
+.takeaway{margin:30px 0;padding:22px;border-radius:18px;background:#21191a;color:#fff}
+.takeaway .tag{background:#442127;color:#ffb8bf}
+.takeaway h2{color:#fff;margin:13px 0}
+.takeaway p{color:#eee}
+.small-note{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.site-links{border-top:1px solid var(--line);margin-top:42px;padding:30px 0 10px}
+.site-links .kicker{font-size:10px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.site-links h2{font-size:32px;margin:8px 0}
+.site-links p{color:var(--mute);font-size:14px}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.link-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:13px;padding:14px 15px;font-size:13px;font-weight:600;transition:.2s}
+.link-btn:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+.link-btn.primary{background:var(--red);color:#fff;border-color:var(--red);grid-column:1/-1;padding:17px}
+.arrow{font-size:18px}
+footer{text-align:center;color:#999;font-size:10px;letter-spacing:.12em;margin:34px 0 10px}
+footer b{color:var(--red);font:700 15px var(--serif);letter-spacing:.2em}
+@media(max-width:520px){.header-note{font-size:8px}.article-head{padding-top:36px}h2{font-size:26px}.links{grid-template-columns:1fr 1fr}.link-btn{padding:12px;font-size:12px}}
+
+/* ===== VAID MOTION / DEPTH LAYER ===== */
+:root{--red:#c8101e;--depth-shadow:0 24px 55px -30px rgba(61,12,18,.28)}
+body{overflow-x:hidden}
+#intro.done{transition:opacity .85s cubic-bezier(.2,.75,.25,1),visibility .85s}
+@keyframes letter3d{0%{opacity:0;transform:translateY(50px) rotateX(-75deg) scale(.72);filter:blur(8px)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+@keyframes letter3dAlt{0%{opacity:0;transform:translateY(50px) rotateY(70deg) scale(.72);filter:blur(8px)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1);filter:blur(0)}}
+@keyframes orbitBreath{0%,100%{opacity:.55;scale:.96}50%{opacity:1;scale:1.04}}
+@keyframes linePulse{0%,100%{transform:scaleX(.75);opacity:.7}50%{transform:scaleX(1.2);opacity:1}}
+.reading-progress{position:fixed;z-index:80;top:0;left:0;width:100%;height:3px;background:transparent;pointer-events:none}
+.reading-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#c8101e,#ef7881);box-shadow:0 0 12px #c8101e55}
+.article-head{position:relative;transform-style:preserve-3d}
+.article-head:after{content:"002";position:absolute;right:0;bottom:20px;font:700 clamp(76px,17vw,150px)/1 var(--serif);letter-spacing:-.08em;color:#c8101e08;pointer-events:none;transform:translateZ(-20px)}
+.article-head>*{position:relative;z-index:1}
+.article-head .eyebrow{animation:riseIn .7s both}
+.article-head h1{animation:riseIn .8s .08s both}
+.article-head .deck{animation:riseIn .8s .16s both}
+.article-head .byline{animation:riseIn .8s .24s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.article-body h2{scroll-margin-top:90px}
+.article-body .point,.article-body .notice,.article-body .takeaway{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.article-body .point{box-shadow:0 4px 0 #c8101e05,0 18px 40px -32px #54131b55}
+.article-body .point:hover{transform:translateY(-5px) rotateX(1.2deg);box-shadow:0 18px 35px -25px #54131b66;border-color:#e7b7bb}
+.article-body .notice{box-shadow:0 14px 32px -28px #c8101e55}
+.site-links{position:relative;isolation:isolate;padding:38px 0 18px}
+.site-links:before{content:"";position:absolute;z-index:-1;inset:16px -22px 0;border-radius:26px;background:radial-gradient(circle at 90% 8%,#c8101e0d,transparent 35%),linear-gradient(145deg,#fff,#fff8f8);border:1px solid #f2e7e8}
+.site-links h2{letter-spacing:-.04em}
+.links{perspective:1000px;gap:12px}
+.link-btn{position:relative;isolation:isolate;min-height:76px;overflow:hidden;background:linear-gradient(145deg,#fff,#fffafa);box-shadow:0 3px 0 #f5e8e9,0 12px 22px -18px #57151c77;transform:translateZ(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s,background .3s}
+.link-btn:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffffd9 48%,transparent 75%);transform:translateX(-130%);transition:transform .65s}
+.link-btn:hover{transform:translateY(-5px) rotateX(3deg);box-shadow:0 16px 28px -18px #57151c66;border-color:#dcaeb2;background:#fff}
+.link-btn:hover:before{transform:translateX(130%)}
+.link-btn:active{transform:translateY(-1px) scale(.985)}
+.link-btn.primary{background:linear-gradient(120deg,#a90d19,#d51b2b 58%,#9f0d18);box-shadow:0 5px 0 #720a13,0 18px 28px -17px #8c111d99}
+.link-btn.primary:hover{background:linear-gradient(120deg,#970b16,#d51b2b 58%,#8f0b15);border-color:#9f0d18}
+.platform{display:flex;align-items:center;gap:12px;min-width:0;text-align:left}
+.platform>span:last-child{display:flex;flex-direction:column;min-width:0;gap:2px}
+.platform b{font-size:13px;line-height:1.25}
+.platform small{font-size:10px;font-weight:500;opacity:.68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
+.platform-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#c8101e0b;color:var(--red);box-shadow:inset 0 0 0 1px #c8101e12;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.platform-icon svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.telegram-icon svg,.github-icon svg{fill:currentColor;stroke:none;width:20px;height:20px}
+.telegram-icon{background:#229ed91a;color:#168ac0}
+.instagram-icon{background:linear-gradient(135deg,#fbe5ed,#f5e8ff);color:#b72c72}
+.instagram-icon svg .dot{fill:currentColor;stroke:none}
+.github-icon{background:#24292f12;color:#24292f}
+.whatsapp-icon{background:#20b96b17;color:#159b55}
+.email-icon{background:#c8101e0c;color:#c8101e}
+.vaid-icon{font:700 22px var(--serif);background:#c8101e;color:#fff;box-shadow:0 5px 12px #c8101e30}
+.link-btn:hover .platform-icon{transform:translateY(-2px) rotate(-7deg) scale(1.08)}
+.link-btn.primary .platform-icon{background:#ffffff20;color:#fff;box-shadow:inset 0 0 0 1px #ffffff35}
+.link-btn.primary .platform small{opacity:.8}
+.arrow{font-size:20px;transition:transform .3s;opacity:.75}
+.link-btn:hover .arrow{transform:translate(3px,-3px)}
+.footer-motto{font:italic 500 16px var(--serif);letter-spacing:0;color:#5f5556;margin-bottom:14px}
+footer b{display:inline-block;margin-top:2px}
+@media(max-width:520px){
+ .links{gap:9px}
+ .link-btn{min-height:72px;padding:11px 10px}
+ .platform{gap:8px}
+ .platform-icon{width:33px;height:33px;flex-basis:33px;border-radius:10px}
+ .platform b{font-size:12px}
+ .platform small{font-size:9px;max-width:125px}
+ .link-btn.primary{padding:14px}
+ .article-head:after{bottom:28px}
+}
+@media(hover:none){.article-body .point:hover,.link-btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ #intro:after,.intro-note .line,.intro-word span,.article-head>*{animation:none!important}
+ .intro-word span{opacity:1;transform:none;filter:none}
+ .article-body .point,.article-body .notice,.article-body .takeaway,.link-btn,.platform-icon{transition:none!important}
+}
+
+
+/* Original VAID intro from index (20).html — intentionally unchanged */
+#intro{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden;isolation:isolate;transition:opacity .7s ease,visibility .7s}
+#intro:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d9d1d1 .55px,transparent .55px);background-size:5px 5px;opacity:.22}
+.intro-top{position:absolute;top:calc(20px + env(safe-area-inset-top));left:19px;right:19px;display:flex;justify-content:space-between;z-index:5;color:#999;font-size:9px;letter-spacing:.2em}
+.intro-word{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:100%;text-align:center;white-space:nowrap;font:800 clamp(118px,35.5vw,260px)/.92 var(--serif);letter-spacing:-.105em;color:var(--red);z-index:4;padding-right:.10em}
+.intro-word span{display:inline-block;opacity:0;transform:translateY(22px) scale(.92);animation:letter .5s cubic-bezier(.16,1,.3,1) forwards}
+.intro-word span:nth-child(1){animation-delay:.25s}.intro-word span:nth-child(2){animation-delay:.48s}.intro-word span:nth-child(3){animation-delay:.71s}.intro-word span:nth-child(4){animation-delay:.94s}
+.intro-note{position:absolute;top:42%;left:50%;transform:translate(-50%,12px);width:min(82%,410px);text-align:center;z-index:3;opacity:0;animation:noteIn .65s ease 1.35s forwards}
+.intro-note .line{width:38px;height:2px;background:var(--red);margin:0 auto 13px}
+.intro-note strong{display:block;font:600 clamp(17px,4.8vw,23px)/1.35 var(--serif);color:#262020}
+.intro-note small{display:block;margin-top:9px;color:#999;font-size:8px;letter-spacing:.19em}
+.intro-portrait{position:absolute;z-index:2;left:50%;bottom:-2px;width:min(103vw,700px);height:auto;max-height:65%;object-fit:contain;object-position:center bottom;transform:translate(-50%,110%);opacity:0;animation:portraitRise 1.25s cubic-bezier(.16,1,.3,1) 1.08s forwards}
+.intro-bottom{position:absolute;z-index:5;bottom:calc(22px + env(safe-area-inset-bottom));left:20px;right:20px;text-align:center;color:#999;font-size:8px;letter-spacing:.2em;opacity:0;animation:fade .5s ease 2s forwards}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes letter{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes portraitRise{to{transform:translate(-50%,0);opacity:1}}@keyframes noteIn{to{opacity:1;transform:translate(-50%,0)}}@keyframes fade{to{opacity:1}}
+@media(min-width:650px){.intro-word{top:8%;font-size:clamp(210px,25vw,340px)}.intro-portrait{width:min(70vw,720px);max-height:68%}.intro-note{top:39%}}
+@media(max-height:680px){.intro-word{top:7%;font-size:clamp(100px,30vw,160px)}.intro-note{top:36%}.intro-portrait{max-height:56%}}
+@media(prefers-reduced-motion:reduce){.intro-word span,.intro-note,.intro-portrait,.intro-bottom{animation:none;opacity:1}.intro-portrait{transform:translateX(-50%)}}
+.intro-word{letter-spacing:0;padding-right:0;font-size:clamp(100px,32vw,250px)}
+@media(min-width:650px){.intro-word{font-size:clamp(200px,23vw,310px)}}
+@media(max-height:680px){.intro-word{font-size:clamp(100px,28vw,160px)}}
+.intro-word span+span{margin-left:.025em}
+.intro-bottom{left:50%;right:auto;translate:-50% 0;white-space:nowrap;background:rgba(255,255,255,.92);color:#555;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<section id="intro" aria-label="VAID opening animation">
+ <div class="intro-top"><span>PRIVATE NOTES. PUBLIC WORK.</span><span>EST. 2026</span></div>
+ <div class="intro-word" aria-label="VAID"><span>V</span><span>A</span><span>I</span><span>D</span></div>
+ <div class="intro-note"><div class="line"></div><strong>BEYOND THE SYLLABUS.</strong><small>ACADEMICS · IDEAS · PERSONAL ARCHIVE</small></div>
+ <img class="intro-portrait" src="https://studyspace011.github.io/vaid/portrait.webp" alt="Anonymous VAID portrait">
+ <div class="intro-bottom">WHO'S BEHIND THE INITIALS</div>
+</section>
+<div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+<header>
+ <a class="brand" href="https://studyspace011.github.io/vaid/">VAID</a>
+ <span class="header-note">ACADEMICS · IDEAS · PERSONAL ARCHIVE</span>
+</header>
+
+<main>
+ <section class="article-head">
+  <div class="eyebrow">VAID ARTICLE / 002</div>
+  <h1>Ph.D. Ka Roadmap:<br>What Comes Next?</h1>
+  <p class="deck">4-Year UG ke baad 1-Year PG krke Ph.D. possible he? Eligibility, NET categories or admission process ka complete scene samjho.</p>
+  <div class="byline"><strong>VAID</strong><span>•</span><span>Student Guide</span><span>•</span><span>Article No. 02</span></div>
+ </section>
+
+ <article class="article-body">
+  <p class="intro-copy">4-Year UG complete kr liya, Research wala Honours ni kiya, or ab lgra he ki Ph.D. ka dream yhi khatam? <strong>Relax! Aisa bilkul ni he.</strong></p>
+  <div class="notice"><strong>Simple words me:</strong> 4-Year UG ka normal Honours complete krne ke baad 1-Year PG (Master's) krke v Ph.D. ke liye eligible ho skte he. Research wala Honours na hona apka Ph.D. ka rasta band ni krta.</div>
+  <p>Ph.D. admission ke liye academic qualification ke sath entrance qualification, interview or university ke applicable rules v matter krte he. Chalo, Ph.D. Uniform Ordinance &amp; Regulations, 2026 ke according poora scene smjhte he.</p>
+
+  <h2>01. Ph.D. ke liye minimum qualification kya chahiye?</h2>
+  <p>Sbse pehle eligibility clear kr lete he. Ph.D. ke liye yahan 3 important pathways samajhna jruri he.</p>
+  <div class="point"><span class="tag">1-Year PG ke baad</span><h3>Master's me minimum 55%</h3><p>Agar apne 4-Year (8 Semester) Bachelor's Degree ke baad 1-Year (2 Semester) Master's Degree complete ki he, toh PG me minimum <strong>55% marks</strong> ya equivalent grade hona chahiye.</p></div>
+  <div class="point"><span class="tag">Category relaxation</span><h3>Minimum marks me 5% chhoot</h3><p>SC / ST / EBC / BC (Non-Creamy Layer) / PwD / EWS or applicable categories ke candidates ko minimum marks me <strong>5% relaxation</strong> milti he. Yani requirement 55% se 50% ho skti he, applicable rules ke according.</p></div>
+  <div class="point"><span class="tag">Direct Ph.D.</span><h3>PG ke bina admission ka pathway</h3><p>Agar ap 4-Year Bachelor's Degree ke baad direct Ph.D. me admission lena chahte he, toh UG me minimum <strong>7.5 CGPA</strong> ya equivalent grade hona jruri he. Reserved categories ke liye applicable relaxation v hoti he.</p></div>
+  <p>Yani normal Honours ke baad 1-Year PG ka route available he, or eligible Honours with Research graduates ke liye direct Ph.D. ka pathway v ho sakta he. Dono routes ko mix mat kr dena. 🌚</p>
+
+  <h2>02. NET / CSIR-NET / GATE: Entrance ka scene</h2>
+  <p>Sirf degree or marks hone se Ph.D. admission confirm ni hota. Ordinance ke mutabik applicable candidates ko <strong>UGC-NET / UGC-CSIR NET / GATE</strong> qualify krna hota he, un subjects or universities me jahan ye applicable he.</p>
+  <p>NET qualified candidates ko 3 categories me consider kiya jata he:</p>
+  <div class="point"><span class="tag">Category 1</span><h3>Ph.D. with JRF</h3><p>Junior Research Fellowship qualified candidates. Inko admission process me sbse pehle preference di jati he.</p></div>
+  <div class="point"><span class="tag">Category 2</span><h3>Assistant Professor + Ph.D.</h3><p>NET qualified for Assistant Professor and Ph.D. admission. Category 1 ke baad seats available hone par in candidates ko consider kiya jata he.</p></div>
+  <div class="point"><span class="tag">Category 3</span><h3>Ph.D. admission only</h3><p>Sirf Ph.D. admission ke liye NET qualified candidates. Category 2 ke baad seat available hone par inka number aata he.</p></div>
+  <div class="notice"><strong>Score Validity:</strong> Category 2 or Category 3 ke NET/GATE scores result declare hone ki date se <strong>1 year</strong> tak valid rhte he.</div>
+  <p>Toh NET qualify krna important he, lekin category v matter krti he. Sirf qualified likha hone se sbko same priority ni milti. That's the catch!</p>
+
+  <h2>03. Selection Process: Admission milega kaise?</h2>
+  <p>Maan lo apne eligibility poori kr li or NET/GATE v qualify kr liya. Kya admission pakka? Not yet. Ab aayega interview wala level 💀</p>
+  <div class="point"><span class="tag">Merit Formula</span><h3>80:20 Weightage</h3><ul><li><strong>80% weightage:</strong> NET/GATE score ko.</li><li><strong>20% weightage:</strong> Departmental Research Committee (DRC) ke Interview / Viva-voce ko.</li></ul></div>
+  <div class="point"><span class="tag">Interview Ratio</span><h3>1:3 per seat</h3><p>Ek Ph.D. seat ke liye 1:3 ratio me candidates ko interview ke liye bulaya jata he.</p></div>
+  <div class="point"><span class="tag">Research Proposal</span><h3>Apna research idea explain kro</h3><p>Admission application ke sath proposed research topic par ek brief write-up, yani <strong>Research Proposal</strong>, submit krna hota he.</p></div>
+  <p>University ye dekhna chahti he ki ap sirf degree lene aaye he ya actually research me interest v rakhte he. Interview me ye part kaafi important ho sakta he.</p>
+
+  <h2>04. Admission ke baad kya-kya karna hoga?</h2>
+  <p>Admission milne ke baad kaam khatam ni hota. Actually, real grind toh ab start hota he.</p>
+  <div class="point"><span class="tag">12 Credits</span><h3>Compulsory Coursework</h3><p>Admission ke baad minimum 12 credits ka coursework complete krna compulsory he:</p><ul><li>Research and Publication Ethics — 2 Credits</li><li>Research Methodology — 4 Credits</li><li>Innovative Research Approaches — 4 Credits</li><li>Teaching / Pedagogy Training — 2 Credits</li></ul><p>Thesis submit krne ke liye coursework me minimum <strong>55% marks</strong> lana jruri he.</p></div>
+  <div class="point"><span class="tag">Duration</span><h3>Minimum 3 years, maximum 6 years</h3><ul><li>Minimum duration: <strong>3 years</strong>, coursework included.</li><li>Maximum duration: <strong>6 years</strong>.</li><li>Re-registration ke through applicable conditions me 2 saal tak extension mil sakta he.</li><li>Female or PwD (40%+ disability) scholars ko additional relaxation mil skti he, ordinance ke conditions ke according.</li></ul></div>
+  <div class="point"><span class="tag">Publication &amp; Plagiarism</span><h3>Research ka output v dikhana hoga</h3><ul><li>Thesis submission se pehle minimum <strong>1 research paper publish</strong> krna hoga.</li><li>Minimum <strong>1 recognised academic conference</strong> me paper present krna hoga.</li><li>Thesis ka plagiarism similarity index <strong>10% se kam</strong> hona chahiye.</li></ul></div>
+  <div class="notice"><strong>No Other Course:</strong> Ph.D. ke doran scholar kisi doosre degree ya course me simultaneously admission ni le sakta, applicable regulations ke according. Matlab Ph.D. ke sath ek or regular degree ka jugad? Rules allow ni krte 💀</div>
+
+  <h2>05. Normal Honours wale students ka kya?</h2>
+  <p>Ab sbse important confusion clear kr lete he. Agar apne 4-Year UG me <strong>Honours with Research</strong> choose ni kiya, toh kya Ph.D. ka option khatam?</p>
+  <div class="notice"><strong>Bilkul ni!</strong> Normal Honours complete krne ke baad v ap 1-Year PG kr skte he. PG me required marks or baaki eligibility conditions poori krne ke baad Ph.D. ke liye apply kr skte he.</div>
+  <table class="compare"><thead><tr><th>UG Qualification</th><th>Aage ka Path</th></tr></thead><tbody><tr><td>4-Year UG (Honours)</td><td>1-Year PG → Ph.D. eligibility</td></tr><tr><td>4-Year UG (Honours with Research)</td><td>1-Year PG / eligible direct Ph.D. pathway</td></tr><tr><td>3-Year UG Degree</td><td>Applicable 2-Year PG pathway</td></tr></tbody></table>
+  <p>Research Degree ek additional pathway ho skti he, compulsory requirement ni. Bas apne route ke according eligibility conditions poori honi chahiye.</p>
+
+  <section class="takeaway">
+   <span class="tag">The takeaway</span>
+   <h2>Toh final baat kya he?</h2>
+   <p><strong>Normal Honours ke baad v Ph.D. ka rasta open he.</strong></p>
+   <p>4-Year UG ke baad 1-Year PG complete krke required marks ke sath Ph.D. ke liye apply kr skte he. Honours with Research graduates ke liye applicable conditions ke sath direct Ph.D. ka additional pathway ho sakta he.</p>
+   <p>NET / CSIR-NET / GATE qualification, interview or university ke admission rules ko dhyan me rkhna jruri he.</p>
+  </section>
+  <p>Career ka rasta ek hi ni hota. Bas apko apne options ka idea hona chahiye. Baaki confusion toh university notifications already kaafi create kr dete h 🌚</p>
+  <p class="small-note"><strong>Note:</strong> Ye article diye gaye Bihar State Universities Ph.D. Uniform Ordinance &amp; Regulations, 2026 or Purnia University notification dated 22.07.2026 ke basis par prepare kiya gya he. Admission se pehle latest official ordinance, amendments or university notification jrur check karein.</p>
+ </article>
+
+ <section class="site-links">
+  <div class="kicker">THAT'S THE ARTICLE.</div>
+  <h2>Explore VAID.</h2>
+  <p>Notes, updates, projects or baaki platforms. College is already a lot, this part shouldn't be.</p>
+  <div class="links">
+   <a class="link-btn primary" href="https://studyspace011.github.io/vaid/">
+    <span class="platform"><span class="platform-icon vaid-icon">V</span><span><b>Main VAID Website</b><small>Notes · Syllabus · Projects</small></span></span><span class="arrow">↗</span>
+   </a>
+   <a class="link-btn" href="https://t.me/silent_batchmate" target="_blank" rel="noopener">
+    <span class="platform"><span class="platform-icon telegram-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 18.3 20c-.25 1.17-.92 1.45-1.86.9l-5.15-3.8-2.48 2.39c-.27.27-.5.5-1.02.5l.37-5.24 9.54-8.62c.42-.37-.09-.58-.65-.21L5.25 13.3.16 11.7c-1.1-.34-1.12-1.1.23-1.62L20.3 2.34c.92-.34 1.72.22 1.3 1.06Z"/></svg></span><span><b>Telegram</b><small>Silent Batchmate</small></span></span><span class="arrow">↗</span>
+   </a>
+   <a class="link-btn" href="https://instagram.com/vaid_011" target="_blank" rel="noopener">
+    <span class="platform"><span class="platform-icon instagram-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.6" cy="6.7" r="1"/></svg></span><span><b>Instagram</b><small>@vaid_011</small></span></span><span class="arrow">↗</span>
+   </a>
+   <a class="link-btn" href="https://github.com/studyspace011" target="_blank" rel="noopener">
+    <span class="platform"><span class="platform-icon github-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.92.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span><span><b>GitHub</b><small>StudySpace projects</small></span></span><span class="arrow">↗</span>
+   </a>
+   <a class="link-btn" href="https://wa.me/917979016680" target="_blank" rel="noopener">
+    <span class="platform"><span class="platform-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.58 7.45L3 20.5l1.3-4.75A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.1 7.6c-.2-.45-.42-.46-.62-.47h-.53c-.18 0-.47.07-.72.35s-.94.92-.94 2.24.97 2.6 1.1 2.78 1.88 3 4.65 4.08c2.3.9 2.77.72 3.27.67s1.61-.66 1.84-1.3.23-1.2.16-1.32-.25-.19-.53-.33-1.61-.8-1.86-.9-.43-.14-.61.14-.7.9-.86 1.08-.32.21-.6.07a7.43 7.43 0 0 1-2.19-1.35 8.2 8.2 0 0 1-1.51-1.88c-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48s.18-.28.28-.47.05-.35-.02-.49-.62-1.5-.85-2.05Z"/></svg></span><span><b>WhatsApp</b><small>Get in touch</small></span></span><span class="arrow">↗</span>
+   </a>
+   <a class="link-btn" href="mailto:studyspace.ba@gmail.com">
+    <span class="platform"><span class="platform-icon email-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></span><span><b>Email</b><small>studyspace.ba@gmail.com</small></span></span><span class="arrow">↗</span>
+   </a>
+  </div>
+ </section>
+ <footer><div class="footer-motto">Finding my way. Building my world.</div><b>VAID</b><br>PRIVATE NOTES. PUBLIC WORK. · EST. 2026</footer>
+</main>
+<script>
+(() => {
+  const intro = document.getElementById('intro');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finishIntro = () => intro && intro.classList.add('done');
+  window.addEventListener('load', () => setTimeout(finishIntro, 3300), {once:true});
+
+  const progress = document.getElementById('readingProgress');
+  let ticking = false;
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const value = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progress) progress.style.width = value + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, {passive:true});
+  updateProgress();
+
+  if (!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.article-body .point, .article-body .takeaway').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const r = card.getBoundingClientRect();
+        const x = (event.clientX - r.left) / r.width - .5;
+        const y = (event.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(850px) rotateY(${x * 3}deg) rotateX(${y * -3}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => card.style.transform = '');
+    });
+  }
+})();
+</script>
+</body>
+</html>
